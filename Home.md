@@ -6,5 +6,6 @@
 - [map](map)
 - [range](range)
 - [reduce](reduce)
+- [slice](slice)
 - [zip](zip)
 - [zipLongest](zipLongest)
