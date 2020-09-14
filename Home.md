@@ -8,6 +8,7 @@
 - [map](map)
 - [range](range)
 - [reduce](reduce)
+- [repeat](repeat)
 - [slice](slice)
 - [zip](zip)
 - [zipLongest](zipLongest)
