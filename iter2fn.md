@@ -6,5 +6,5 @@
  * each time the function is invoked; when iteration is done, it returns
  * specific stop value instead.
  */
-const iter2fn: <T, U>(iterable: Iterable<T>, stopValue: U) => () => T | U;
+const iter2fn: <T, U, TNext = unknown>(iterable: Iterable<T>, stopValue: U) => (...args: [] | [TNext]) => T | U;
 ```

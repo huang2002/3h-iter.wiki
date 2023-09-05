@@ -6,5 +6,5 @@
  * the given function; iteration is done when the function
  * returns specific stop value.
  */
-const fn2iter: <T, U>(fn: () => T | U, stopValue: U) => Iterable<T>;
+const fn2iter: <T, U, TNext>(fn: (...args: [] | [TNext]) => T | U, stopValue: U) => Iterable<T>;
 ```

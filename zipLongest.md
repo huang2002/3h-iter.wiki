@@ -2,7 +2,7 @@
 
 ```ts
 /**
- * Create an iterable object that yields pairs of values from
+ * Create an iterable object that yields tuples of values from
  * the given iterable objects and stops when the longest one stops.
  * @example
  * ```js
@@ -10,33 +10,29 @@
  * // -> [[0, 'a'], [1, 'b'], [2, '-']]
  * ```
  */
-const zipLongest: <T>(iterableA: Iterable<T>, iterableB: Iterable<T>, fillValue: T) => ZipLongest<T>;
+const zipLongest: <T extends readonly unknown[], TFill>(iterables: ToIterables<T>, fillValue: TFill) => ZipLongest<T, TFill>;
 
 /**
- * An iterable object that yields pairs of values from
+ * An iterable object that yields tuples of values from
  * the given iterable objects and stops when the longest one stops.
  */
-class ZipLongest<T> implements Iterable<readonly [T, T]> {
+class ZipLongest<T extends readonly unknown[], TFill> implements Iterable<MixinMap<T, TFill>> {
     /**
      * Constructor of {@link ZipLongest}.
      */
-    constructor(iterableA: Iterable<T>, iterableB: Iterable<T>, fillValue: T);
+    constructor(iterables: ToIterables<T>, fillValue: TFill);
     /**
      * First iterable.
      */
-    readonly iterableA: Iterable<T>;
-    /**
-     * Second iterable.
-     */
-    readonly iterableB: Iterable<T>;
+    readonly iterables: ToIterables<T>;
     /**
      * The value that is used as placeholders
      * for early-stopped iterables.
      */
-    readonly fillValue: T;
+    readonly fillValue: TFill;
     /**
      * Iterator factory.
      */
-    [Symbol.iterator](): Iterator<readonly [T, T]>;
+    [Symbol.iterator](): Iterator<MixinMap<T, TFill>>;
 }
 ```
