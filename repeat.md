@@ -3,12 +3,30 @@
 ```ts
 /**
  * Create a new iterable object that repeats
- * the given one specific times
- */const repeat: <T>(iterable: Iterable<T>, count: number) => Repeat<T>;
-class Repeat<T> implements Iterable<T> {
-    readonly iterable: Iterable<T>;
-    readonly count: number;
+ * the given one specific times.
+ */
+const repeat: <T>(iterable: Iterable<T>, count: number) => Repeat<T>;
+
+/**
+ * An iterable object that repeats
+ * the given one specific times.
+ */
+class Repeat<T> implements Iterable<T> {
+    /**
+     * Constructor of {@link Repeat}.
+     */
     constructor(iterable: Iterable<T>, count: number);
-    [Symbol.iterator](): Iterator<T>;
+    /**
+     * Original iterable.
+     */
+    readonly iterable: Iterable<T>;
+    /**
+     * Repeat count.
+     */
+    readonly count: number;
+    /**
+     * Iterator factory.
+     */
+    [Symbol.iterator](): Iterator<T, undefined, undefined>;
 }
 ```

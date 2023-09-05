@@ -7,7 +7,6 @@
 - [iter2fn](iter2fn)
 - [map](map)
 - [range](range)
-- [reduce](reduce)
 - [repeat](repeat)
 - [slice](slice)
 - [zip](zip)
