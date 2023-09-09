@@ -3,6 +3,7 @@
 - [chain](chain)
 - [common](common)
 - [compress](compress)
+- [enumerate](enumerate)
 - [filter](filter)
 - [fn2iter](fn2iter)
 - [iter2fn](iter2fn)
